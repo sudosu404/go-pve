@@ -1,0 +1,21 @@
+# this docker compose file is for development only
+services:
+  frontend:
+    container_name: tailnet-frontend-next-dev
+    restart: no
+    image: tailnet-frontend
+    env_file: .env
+    build:
+      context: .
+      dockerfile: ${DOCKERFILE:-dev.Dockerfile}
+    volumes:
+      - .:/app
+    tmpfs:
+      - /var/cache/nginx
+    labels:
+      proxy.aliases: tailnet-dev
+      proxy.*: |
+        healthcheck:
+          disabled: true
+        homepage:
+          show: false
